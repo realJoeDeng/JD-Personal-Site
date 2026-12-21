@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'motion/react';
 import { Mail, ChevronDown, Plane } from 'lucide-react';
-import { BoardArt, ChapterMark, goToChapter, KifuNavigation, ReadingBoard, Replay } from './Kifu';
 
 const ASSET_BASE = import.meta.env.BASE_URL;
 
@@ -62,10 +61,10 @@ function ImageWithFallback(props) {
 export default function Component() {
   const [language, setLanguage] = useState<'EN' | 'CN'>('EN');
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [recordOpen, setRecordOpen] = useState(false);
 
   const content = {
     EN: {
+      nav: ['About Me', 'Experience', 'Projects', 'Education', 'Life', 'Contact'],
       hero: {
         name: 'Joe Deng',
         tagline: ['Strategic Investment & M&A'],
@@ -287,6 +286,7 @@ export default function Component() {
       }
     },
     CN: {
+      nav: ['关于我', '经历', '项目', '教育', '生活', '联系'],
       hero: {
         name: '邓京胤',
         tagline: ['战略投资与并购'],
@@ -524,79 +524,242 @@ export default function Component() {
     }
   }, [language]);
 
+  // Scroll to section handler
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    const container = scrollContainerRef.current;
+    if (element && container) {
+      const offsetTop = element.offsetTop;
+      container.scrollTo({ top: offsetTop, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <div ref={scrollContainerRef} data-scroll-container className="h-screen overflow-y-auto bg-[#F8F6F3] text-[#2C2C2C]">
-      <KifuNavigation container={scrollContainerRef} lang={language} onLanguage={setLanguage}
-        open={recordOpen} setOpen={setRecordOpen}/>
+    <div ref={scrollContainerRef} data-scroll-container className="h-screen overflow-y-auto bg-[#F8F6F3] text-[#2C2C2C]" style={{ scrollBehavior: 'smooth' }}>
+      {/* Navigation */}
+      <nav className="sticky top-0 left-0 right-0 z-50 bg-[#F8F6F3]/80 backdrop-blur-md border-b border-[#2C2C2C]/10">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-8">
+            <button onClick={() => scrollToSection('hero')} className="hover:opacity-70 transition-opacity">
+              <span className="text-sm tracking-wider">JOE DENG</span>
+            </button>
+          </div>
+          
+          <div className="hidden md:flex items-center gap-6">
+            {t.nav.map((item, index) => (
+              <button
+                key={item}
+                onClick={() => scrollToSection(['about', 'experience', 'projects', 'education', 'life', 'contact'][index])}
+                className="text-sm hover:text-[#5B7C99] transition-colors"
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setLanguage('CN')}
+              className={`px-3 py-1 text-sm transition-all ${language === 'CN' ? 'text-[#2C2C2C]' : 'text-[#2C2C2C]/40'}`}
+            >
+              中
+            </button>
+            <span className="text-[#2C2C2C]/40">/</span>
+            <button
+              onClick={() => setLanguage('EN')}
+              className={`px-3 py-1 text-sm transition-all ${language === 'EN' ? 'text-[#2C2C2C]' : 'text-[#2C2C2C]/40'}`}
+            >
+              EN
+            </button>
+          </div>
+        </div>
+      </nav>
 
       {/* Hero Section */}
-      <HeroSection lang={language} content={t.hero} scrollContainer={scrollContainerRef}
-        openRecord={() => setRecordOpen(true)} />
+      <HeroSection content={t.hero} scrollContainer={scrollContainerRef} />
 
       {/* About Section */}
-      <AboutSection lang={language} content={t.about} />
+      <AboutSection content={t.about} />
 
       {/* Experience Section */}
-      <ExperienceSection lang={language} content={t.experience} />
+      <ExperienceSection content={t.experience} />
 
       {/* Framework Section */}
       <FrameworkSection content={t.framework} language={language} />
 
       {/* Projects Section */}
-      <ProjectsSection lang={language} content={t.projects} />
+      <ProjectsSection content={t.projects} />
 
       {/* Education Section */}
-      <EducationSection lang={language} content={t.education} scrollContainer={scrollContainerRef} />
+      <EducationSection content={t.education} scrollContainer={scrollContainerRef} />
 
       {/* Life Section */}
-      <LifeSection lang={language} content={t.life} scrollContainer={scrollContainerRef} />
+      <LifeSection content={t.life} scrollContainer={scrollContainerRef} />
 
       {/* Contact Section */}
-      <ContactSection lang={language} content={t.contact} />
+      <ContactSection content={t.contact} />
     </div>
   );
 }
 
 // Hero Section Component
-function HeroSection({ lang, content, scrollContainer, openRecord }) {
+function HeroSection({ content, scrollContainer }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ container: scrollContainer, target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 220]);
   const opacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
 
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const container = document.querySelector('[data-scroll-container]');
+      if (container) {
+        const offsetTop = element.offsetTop;
+        container.scrollTo({ top: offsetTop, behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
-    <section id="hero" ref={ref} className="k-hero">
-      <div className="k-portrait">
-        <ImageWithFallback src={HERO_IMAGE_PORTRAIT} alt="Joe Deng"/>
+    <section id="hero" ref={ref} className="relative h-screen overflow-hidden bg-[#121a25]">
+      {/* Magazine-style portrait background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#111824] via-[#1a2332] to-[#2b3542]" />
+
+      {/* Desktop portrait: integrated into the background, not a separate card. */}
+      <div className="hidden md:block absolute inset-y-0 right-0 w-[60%] overflow-hidden">
+        <ImageWithFallback
+          src={HERO_IMAGE_PORTRAIT}
+          alt="Joe Deng"
+          className="w-full h-full object-cover"
+          style={{ objectPosition: '68% 42%' }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#121a25] via-[#121a25]/72 to-[#121a25]/8" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#121a25]/22 via-transparent to-[#121a25]/92" />
+        <div className="absolute inset-0 bg-[#121a25]/10" />
       </div>
-      <button type="button" className="k-frontispiece" onClick={openRecord}
-        aria-label={lang === 'CN' ? '打开棋谱目录' : 'Open the Go chapter index'}>
-        <BoardArt/>
-        <span className="k-invitation">{lang === 'CN' ? '查看棋谱' : 'Explore the board'} ↗</span>
-      </button>
-      <motion.div className="k-cover-wrap" style={{y,opacity}}>
-        <motion.div className="k-cover" initial={{opacity: 0, y: 24}}
-          animate={{opacity:1,y:0}} transition={{duration: .87,delay:.12,ease:[.22,1,.36,1]}}>
-          <ChapterMark index={0} lang={lang} dark/>
-          <h1>{content.name}</h1>
-          <div className="space-y-2">{content.tagline.map(line => <p key={line}>{line}</p>)}</div>
-          <p className="k-byline">{content.descriptor}</p>
-          <div className="k-ctas">
-            <button type="button" onClick={() => goToChapter('projects')}>{content.cta1}</button>
-            <button type="button" onClick={() => goToChapter('contact')}>{content.cta2}</button>
+
+      {/* Mobile portrait atmosphere */}
+      <div className="md:hidden absolute inset-0 overflow-hidden">
+        <ImageWithFallback
+          src={HERO_IMAGE_PORTRAIT}
+          alt="Joe Deng"
+          className="w-full h-full object-cover"
+          style={{ objectPosition: '58% 25%' }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#121a25]/34 via-[#121a25]/72 to-[#121a25]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#121a25]/76 via-[#121a25]/44 to-transparent" />
+      </div>
+
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at 72% 34%, rgba(132,153,174,0.18) 0%, rgba(18,26,37,0) 38%), radial-gradient(circle at 16% 78%, rgba(91,124,153,0.18) 0%, rgba(18,26,37,0) 34%)'
+        }}
+      />
+
+      {/* Desktop Layout */}
+      <div className="hidden md:flex absolute inset-0 items-center">
+        <motion.div 
+          style={{ y, opacity }} 
+          className="relative z-10 w-full max-w-7xl mx-auto px-12"
+        >
+          <div className="max-w-2xl">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="mb-6 text-xs tracking-[0.32em] uppercase text-white/38">Joe Deng</div>
+              <h1 className="text-6xl lg:text-7xl mb-10 text-white tracking-tight leading-[1.04]">
+                {content.name}
+              </h1>
+
+              <div className="space-y-2 mb-8">
+                {content.tagline.map((line, i) => (
+                  <p key={i} className="text-xl lg:text-2xl text-white/84 leading-relaxed">
+                    {line}
+                  </p>
+                ))}
+              </div>
+
+              <p className="text-sm text-white/48 tracking-widest uppercase mb-10">
+                {content.descriptor}
+              </p>
+
+              <div className="flex gap-4">
+                <button
+                  onClick={() => scrollToSection('projects')}
+                  className="px-8 py-4 bg-white text-[#1a2332] hover:bg-white/90 transition-all duration-300 tracking-wide"
+                >
+                  {content.cta1}
+                </button>
+                <button
+                  onClick={() => scrollToSection('contact')}
+                  className="px-8 py-4 border border-white/30 text-white hover:bg-white/10 transition-all duration-300 tracking-wide"
+                >
+                  {content.cta2}
+                </button>
+              </div>
+            </motion.div>
           </div>
         </motion.div>
+      </div>
+
+      {/* Mobile Layout */}
+      <div className="md:hidden absolute inset-0 flex items-end px-6 pb-24">
+        <motion.div style={{ opacity, y }} className="relative z-10 text-left w-full">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+          >
+            <div className="mb-4 text-[10px] tracking-[0.28em] uppercase text-white/42">Joe Deng</div>
+            <h1 className="text-4xl mb-6 text-white tracking-tight leading-tight">
+              {content.name}
+            </h1>
+            <div className="space-y-2 mb-6">
+              {content.tagline.map((line, i) => (
+                <p key={i} className="text-lg text-white/85 leading-relaxed">
+                  {line}
+                </p>
+              ))}
+            </div>
+            <p className="text-xs text-white/50 tracking-widest uppercase mb-8">
+              {content.descriptor}
+            </p>
+            <div className="flex flex-col gap-3 max-w-xs">
+              <button
+                onClick={() => scrollToSection('projects')}
+                className="px-6 py-3 bg-white text-[#1a2332] hover:bg-white/90 transition-all duration-300 text-sm tracking-wide"
+              >
+                {content.cta1}
+              </button>
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="px-6 py-3 border border-white/30 text-white hover:bg-white/10 transition-all duration-300 text-sm tracking-wide"
+              >
+                {content.cta2}
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20"
+      >
+        <ChevronDown className="w-6 h-6 text-white/40 animate-bounce" />
       </motion.div>
-      <button className="k-down" type="button" aria-label={lang === 'CN' ? '下一手，关于我' : 'Next move, About Me'}
-        onClick={() => goToChapter('about')}>
-        <ChevronDown size={19} strokeWidth={1.4}/>
-      </button>
     </section>
   );
 }
 
 // About Section Component
-function AboutSection({ lang, content }) {
+function AboutSection({ content }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, margin: '-15%' });
 
@@ -615,7 +778,6 @@ function AboutSection({ lang, content }) {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
             transition={{ duration: 0.8 }}
           >
-            <ChapterMark index={1} lang={lang}/>
             <h2 className="text-4xl md:text-5xl mb-10 text-[#1a2332] tracking-tight">{content.title}</h2>
             <div className="grid md:grid-cols-[1.05fr_0.95fr] gap-12 md:gap-14 items-center">
               <div>
@@ -699,7 +861,7 @@ function AboutSection({ lang, content }) {
 }
 
 // Experience Section Component
-function ExperienceSection({ lang, content }) {
+function ExperienceSection({ content }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, margin: '-20%' });
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
@@ -707,7 +869,6 @@ function ExperienceSection({ lang, content }) {
   return (
     <section id="experience" ref={ref} className="min-h-screen py-32 px-6 bg-white">
       <div className="max-w-6xl mx-auto w-full">
-        <ChapterMark index={2} lang={lang}/>
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
@@ -799,6 +960,26 @@ function FrameworkSection({ content, language }) {
   const pathRef = useRef(null);
   const introInView = useInView(introRef, { once: false, margin: '-18%' });
   const pathInView = useInView(pathRef, { once: false, margin: '-18%' });
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const positions = [
+    { left: '15%', top: '70%' },
+    { left: '36%', top: '42%' },
+    { left: '62%', top: '56%' },
+    { left: '84%', top: '28%' }
+  ];
+
+  const pathD = 'M15 70 C 25 60, 27 47, 36 42 S 52 57, 62 56 S 76 38, 84 28';
+  const activePathD = activeIndex === null
+    ? pathD
+    : activeIndex === 0
+      ? 'M15 70'
+      : activeIndex === 1
+        ? 'M15 70 C 25 60, 27 47, 36 42'
+        : activeIndex === 2
+          ? 'M15 70 C 25 60, 27 47, 36 42 S 52 57, 62 56'
+          : pathD;
+
   return (
     <>
       {/* Page 1: editorial title page. It sets the tone before the actual path appears. */}
@@ -821,7 +1002,7 @@ function FrameworkSection({ content, language }) {
             transition={{ duration: 0.85 }}
             className="max-w-4xl"
           >
-            <div className="k-overline"><ChapterMark index={3} lang={language} dark/><span>{content.kicker}</span></div>
+            <div className="text-[11px] uppercase tracking-[0.34em] text-[#D8B878]/78 mb-8">{content.kicker}</div>
             <h2 className="text-5xl md:text-7xl lg:text-8xl leading-[0.98] tracking-tight mb-10 max-w-5xl">
               {content.title}
             </h2>
@@ -832,19 +1013,167 @@ function FrameworkSection({ content, language }) {
         </div>
       </section>
 
-      {/* The same opening position links the four steps to the chapter record. */}
-      <section id="reading" ref={pathRef} className="k-reading-section">
-        <motion.div className="k-reading-wrap" initial={{opacity:0, y:24}}
-          animate={pathInView ? {opacity:1,y:0} : {opacity:0,y:24}} transition={{duration:.75}}>
-          <ReadingBoard title={content.pathTitle} steps={content.steps} lang={language}/>
-        </motion.div>
+      {/* Page 2: Go-stone path. The previous title becomes a darker background layer. */}
+      <section ref={pathRef} className="relative min-h-screen py-24 px-6 overflow-hidden bg-[#0A111A] text-white">
+        <div className="absolute inset-0 pointer-events-none">
+          <ImageWithFallback
+            src={GO_IMAGE_BG}
+            alt="Go board background"
+            className="w-full h-full object-cover opacity-[0.14] scale-105"
+            style={{ objectPosition: 'center center' }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0A111A]/98 via-[#0F1722]/94 to-[#0A111A]/98" />
+          <div className="absolute left-[-2vw] top-[10vh] max-w-[52vw] opacity-[0.055] select-none">
+            <div className="text-[7vw] leading-[0.95] tracking-tight font-light text-white">
+              {content.title}
+            </div>
+          </div>
+          <div className="absolute left-[5vw] bottom-[10vh] max-w-[34rem] opacity-[0.08] select-none text-white text-xl leading-[1.7]">
+            {content.intro}
+          </div>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_68%_42%,rgba(216,184,120,0.18),transparent_30%),radial-gradient(circle_at_32%_72%,rgba(91,124,153,0.14),transparent_34%)]" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto w-full min-h-[calc(100vh-14rem)] flex flex-col justify-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={pathInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ duration: 0.75 }}
+            className="mb-8 md:mb-10"
+          >
+            <div
+              className="text-sm md:text-base uppercase tracking-[0.42em] text-[#D8B878]/82"
+              style={language === 'CN' ? {
+                fontSize: 'clamp(1.45rem, 2.35vw, 2.05rem)',
+                fontWeight: 650,
+                lineHeight: 1.22,
+                letterSpacing: '0.04em',
+                color: 'rgba(255, 255, 255, 0.96)',
+                textTransform: 'none'
+              } : undefined}
+            >
+              {content.pathTitle}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={pathInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.9, delay: 0.12 }}
+            onMouseLeave={() => setActiveIndex(null)}
+            className="hidden md:block relative h-[620px] rounded-[36px] border border-white/10 bg-[#151C22]/72 backdrop-blur-sm overflow-hidden shadow-[0_34px_110px_rgba(0,0,0,0.48)]"
+          >
+            <div className="absolute inset-0 opacity-[0.08]" style={{
+              backgroundImage: 'linear-gradient(rgba(216,184,120,0.42) 1px, transparent 1px), linear-gradient(90deg, rgba(216,184,120,0.42) 1px, transparent 1px)',
+              backgroundSize: '58px 58px'
+            }} />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_55%_38%,rgba(216,184,120,0.16),transparent_34%),linear-gradient(145deg,rgba(255,255,255,0.04),transparent_42%,rgba(0,0,0,0.28))]" />
+
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path
+                d={pathD}
+                fill="none"
+                stroke={activeIndex === null ? 'rgba(216,184,120,0.62)' : 'rgba(216,184,120,0.16)'}
+                strokeWidth="0.85"
+                strokeLinecap="round"
+                strokeDasharray="1.2 2.2"
+                className="transition-all duration-500"
+              />
+              <path
+                d={activePathD}
+                fill="none"
+                stroke={activeIndex === null ? 'rgba(216,184,120,0.72)' : 'rgba(216,184,120,0.92)'}
+                strokeWidth={activeIndex === null ? '0.95' : '1.2'}
+                strokeLinecap="round"
+                className="transition-all duration-500"
+              />
+            </svg>
+
+            {content.steps.map((step, index) => {
+              const isActive = activeIndex === index;
+              const isDimmed = activeIndex !== null && !isActive;
+              const isWhiteStone = index % 2 === 0;
+              return (
+                <button
+                  key={index}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onFocus={() => setActiveIndex(index)}
+                  onBlur={() => setActiveIndex(null)}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 group text-left transition-all duration-500 ${isDimmed ? 'opacity-20 blur-[0.2px] scale-[0.96]' : 'opacity-100 blur-0 scale-100'}`}
+                  style={positions[index]}
+                >
+                  <div className={`relative flex items-center justify-center transition-all duration-500 ${isActive ? 'w-28 h-24' : 'w-20 h-16'}`}>
+                    <div className={`absolute left-1/2 top-[62%] -translate-x-1/2 rounded-full bg-black/45 blur-md transition-all duration-500 ${isActive ? 'w-28 h-8 opacity-80' : 'w-20 h-6 opacity-55'}`} />
+                    <div
+                      className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-500 ${isActive ? 'w-24 h-20 shadow-[0_0_64px_rgba(216,184,120,0.38)]' : 'w-16 h-14 shadow-[0_18px_42px_rgba(0,0,0,0.36)]'} ${isActive ? 'border-[#D8B878]/75' : 'border-white/14'}`}
+                      style={{
+                        transform: 'translate(-50%, -50%) rotateX(58deg)',
+                        background: isWhiteStone
+                          ? 'radial-gradient(circle at 34% 22%, #fff8e8 0%, #f1dfbd 38%, #c9b78d 100%)'
+                          : 'radial-gradient(circle at 34% 24%, #4d4d4d 0%, #151515 42%, #050505 100%)'
+                      }}
+                    />
+                    <div className={`relative z-10 text-sm tracking-[0.15em] ${isWhiteStone ? 'text-[#101820]' : 'text-white'} transition-all duration-500 ${isActive ? 'translate-y-[-2px]' : ''}`}>0{index + 1}</div>
+                  </div>
+                  <div className={`mt-4 min-w-[190px] transition-all duration-500 ${isActive ? 'opacity-100 translate-y-0' : activeIndex === null ? 'opacity-74 translate-y-0' : 'opacity-0 translate-y-2'}`}>
+                    <div className="text-base text-white mb-1">{step.title}</div>
+                    <div className="text-xs leading-relaxed text-white/55 max-w-[190px]">{step.short}</div>
+                  </div>
+                </button>
+              );
+            })}
+
+            {activeIndex !== null && (
+              <div className="absolute left-8 right-8 bottom-8 pointer-events-none">
+                <motion.div
+                  key={activeIndex}
+                  initial={{ opacity: 0, y: 16, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  transition={{ duration: 0.28 }}
+                  className="rounded-[28px] border border-white/12 bg-[#0F1722]/82 backdrop-blur-md p-7 md:p-8 shadow-[0_18px_70px_rgba(0,0,0,0.34)]"
+                >
+                  <div className="flex items-start gap-5">
+                    <div className="shrink-0 text-[#D8B878] text-sm tracking-[0.22em]">0{activeIndex + 1}</div>
+                    <div>
+                      <h3 className="text-2xl mb-3 text-white">{content.steps[activeIndex].title}</h3>
+                      <p className="text-sm md:text-base leading-[1.8] text-white/72 max-w-2xl">{content.steps[activeIndex].body}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            )}
+          </motion.div>
+
+          <div className="md:hidden space-y-5">
+            {content.steps.map((step, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 24 }}
+                animate={pathInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                transition={{ duration: 0.55, delay: index * 0.08 }}
+                className="rounded-[24px] border border-white/10 bg-white/[0.055] p-6"
+              >
+                <div className="flex items-center gap-4 mb-4">
+                  <div className={`w-11 h-11 rounded-full flex items-center justify-center ${index % 2 === 0 ? 'bg-[#F4E9D4] text-[#101820]' : 'bg-[#121212] text-white border border-white/18'}`}>0{index + 1}</div>
+                  <div>
+                    <h3 className="text-xl text-white">{step.title}</h3>
+                    <p className="text-sm text-white/52">{step.short}</p>
+                  </div>
+                </div>
+                <p className="text-sm leading-[1.8] text-white/70">{step.body}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </section>
     </>
   );
 }
 
+
 // Projects Section Component
-function ProjectsSection({ lang, content }) {
+function ProjectsSection({ content }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, margin: '-20%' });
   const [activeIndex, setActiveIndex] = useState(0);
@@ -861,7 +1190,6 @@ function ProjectsSection({ lang, content }) {
           transition={{ duration: 0.8 }}
           className="mb-14"
         >
-          <ChapterMark index={4} lang={lang}/>
           <h2 className="text-4xl md:text-5xl mb-4 text-[#1a2332] tracking-tight">{content.title}</h2>
           <p className="text-lg text-[#2C2C2C]/70 max-w-4xl leading-relaxed">{content.subtitle}</p>
         </motion.div>
@@ -962,7 +1290,7 @@ function ProjectsSection({ lang, content }) {
 }
 
 // Education Section Component - Cinematic Six-Scene Journey
-function EducationSection({ lang, content, scrollContainer }) {
+function EducationSection({ content, scrollContainer }) {
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -997,9 +1325,7 @@ function EducationSection({ lang, content, scrollContainer }) {
           style={{ opacity: coverOpacity }}
           className="absolute inset-0 bg-[#F8F6F3] flex items-center justify-center px-6"
         >
-          <div className="k-vignette k-top"><BoardArt count={6}/></div>
-          <motion.div style={{ y: coverY }} className="relative text-center max-w-5xl mx-auto">
-            <ChapterMark index={5} lang={lang}/>
+          <motion.div style={{ y: coverY }} className="text-center max-w-5xl mx-auto">
             <div className="text-xs tracking-[0.34em] uppercase text-[#8B7355] mb-8">{content.coverSubtitle}</div>
             <h2 className="text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-[#1a2332]">
               {content.coverTitle}
@@ -1346,7 +1672,7 @@ function CatProfileCard({ image, name, body, index }) {
 }
 
 // Life Section Component - Cinematic Photo-Story
-function LifeSection({ lang, content, scrollContainer }) {
+function LifeSection({ content, scrollContainer }) {
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -1383,10 +1709,8 @@ function LifeSection({ lang, content, scrollContainer }) {
           style={{ opacity: panel1Opacity }}
           className="absolute inset-0 bg-gradient-to-br from-[#F8F6F3] to-[#E8E6E3] pointer-events-none"
         >
-          <div className="k-vignette k-bottom"><BoardArt count={7}/></div>
-          <div className="relative h-full flex items-center justify-center">
+          <div className="h-full flex items-center justify-center">
             <div className="text-center">
-              <ChapterMark index={6} lang={lang}/>
               <h2 className="text-6xl md:text-7xl mb-6 text-[#1a2332] tracking-tight">{content.title}</h2>
               <p className="text-3xl md:text-4xl text-[#2C2C2C]/60">{content.subtitle}</p>
             </div>
@@ -1601,7 +1925,7 @@ function LifeSection({ lang, content, scrollContainer }) {
 }
 
 // Contact Section Component
-function ContactSection({ lang, content }) {
+function ContactSection({ content }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, margin: '-20%' });
   const [formData, setFormData] = useState({
@@ -1624,7 +1948,6 @@ function ContactSection({ lang, content }) {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.8 }}
         >
-          <ChapterMark index={7} lang={lang}/>
           <h2 className="text-4xl md:text-5xl mb-4 text-[#1a2332] tracking-tight">{content.title}</h2>
           <h3 className="text-2xl mb-4 text-[#5B7C99]">{content.heading}</h3>
           <p className="text-lg text-[#2C2C2C]/70 mb-16 max-w-2xl">{content.subtitle}</p>
@@ -1646,7 +1969,6 @@ function ContactSection({ lang, content }) {
                   <span className="text-lg text-[#2C2C2C]">LinkedIn</span>
                 </div>
               </div>
-              <Replay lang={lang}/>
             </div>
 
             {/* Right: Contact Form */}

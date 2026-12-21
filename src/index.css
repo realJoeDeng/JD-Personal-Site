@@ -31,6 +31,13 @@ img {
   display: block;
 }
 
+#hero .max-w-2xl,
+#hero .max-w-2xl p,
+#hero .max-w-2xl div,
+#hero .max-w-2xl h1 {
+  color: rgba(255, 255, 255, 0.76) !important;
+}
+
 #life [class*="bg-white/94"] p {
   color: rgba(255, 255, 255, 0.76) !important;
 }
