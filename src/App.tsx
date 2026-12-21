@@ -67,46 +67,61 @@ export default function Component() {
       nav: ['About Me', 'Experience', 'Projects', 'Education', 'Life', 'Contact'],
       hero: {
         name: 'Joe Deng',
-        tagline: ['I uncover value, articulate its drivers,', 'and move complex transactions forward.'],
-        descriptor: 'Finance Professional · Capital Market · Investment Analysis',
+        tagline: ['Strategic Investment & M&A'],
+        descriptor: 'Industry Research · AI-Enabled Workflows',
         cta1: 'Explore the work',
         cta2: 'Contact Joe'
       },
       about: {
         title: 'About Me',
-        intro: `I work at the intersection of research, valuation, disclosure, and execution. What matters to me is not only understanding a company on paper, but understanding what really drives it — how the business works, where the value comes from, what the market will question, and how that judgment should be translated into materials that people can review, discuss, and use.`,
+        intro: "I began in equity investment and research, then worked on U.S. IPO execution. Today my focus is strategic M&A and industry research: identifying attractive sectors, understanding what gives businesses a durable edge, and assessing how acquisitions could create long-term value.\n\nI am also building AI-enabled investment research workflows to turn fragmented information into structured, traceable evidence. AI helps me gather and synthesize information faster, but the responsibility for questioning assumptions and making investment judgments remains mine.\n\nAs information becomes more accessible, I believe four abilities matter increasingly: learning quickly, getting to the essence of a problem, forming an independent view, and explaining complex ideas in plain language through useful examples. To me, being able to teach something clearly is a test of how well I understand it.\n\nOutside work, Go, travel, music, sports and photography keep me curious and remind me that meaningful progress often compounds quietly over time.",
         subtitle: 'The way I usually work.',
+        caption: 'Research · Judgment · Execution',
         cards: [
           {
-            title: 'Following the thread of a deal',
-            body: 'In a live transaction, I pay attention to what keeps the whole process connected: diligence findings, disclosure logic, valuation questions, filing timelines, review comments, and the rhythm of delivery.'
+            title: "Learn with intent",
+            body: "Start with the question, map unfamiliar concepts quickly, and use evidence and examples to test whether the initial understanding holds."
           },
           {
-            title: 'Reading an industry, then reading a business',
-            body: `I usually start by defining the market and value chain, then move inward: where the company sits, what its real edge is, and whether its growth story is supported by how the industry actually works.`
+            title: "Read the industry, then the business",
+            body: "Define the market and value chain first. Understand customer needs, competitive structure, growth drivers and how the company makes money."
           },
           {
-            title: 'Turning numbers into judgment',
-            body: 'Financial statements, comparables, precedent deals, and model outputs matter — but only when they help answer a more important question: what kind of business this is, and what that should mean for value.'
+            title: "Turn evidence into judgment",
+            body: "Compare sources, challenge assumptions, and connect operating evidence, financial analysis and valuation. A conclusion should remain open to disproof."
           },
           {
-            title: 'Turning analysis into narrative',
-            body: 'I am used to turning scattered facts into materials that can be read and used — prospectus sections, investor-facing decks, diligence notes, and responses that need to be clear, coherent, and defensible.'
+            title: "Explain complexity simply",
+            body: "Use plain language, analogies and examples to make unfamiliar ideas understandable without losing their essential logic."
           },
           {
-            title: 'Keeping different parties on the same page',
-            body: 'Many transactions move slowly not because people are unwilling, but because everyone is working from a different version of the story. A large part of the job is alignment.'
+            title: "Use AI with discipline",
+            body: "Use AI to gather, organize and synthesize research; retain traceable sources, human review and accountability for conclusions."
           },
           {
-            title: 'Making the process usable',
-            body: 'Good work is not only about conclusions. It is also about version control, source traceability, consistency, timing, and whether the next person can pick up the work and keep moving.'
+            title: "Carry judgment into action",
+            body: "Turn research into investment priorities, diligence questions, clear materials and decisions that can be reviewed and revisited."
           }
         ]
       },
       experience: {
         title: `What I’ve Worked On`,
-        subtitle: 'Not responsibilities on paper, but live situations where business judgment, valuation logic, materials, and execution discipline had to be tested.',
+        subtitle: 'My current focus and the experiences that shaped it: strategic investment, industry research, AI-enabled workflows, and hands-on capital markets execution.',
         cards: [
+          {
+            title: "Strategic Investment & M&A",
+            tagline: "From executing transactions to deciding where and why to invest.",
+            tags: "Industry Research · Target Screening · Value Creation",
+            detail: "My current work is centered on strategic M&A and industry research. I start with sector selection and value-chain analysis, then evaluate market potential, competitive dynamics, business quality and acquisition fit.\n\nThe objective is not simply to complete a transaction, but to understand why an asset belongs in a long-term strategy and where value could be created after an acquisition.",
+            connection: "I welcome thoughtful exchanges on industrial investment, strategic M&A and long-term business value."
+          },
+          {
+            title: "AI-Enabled Investment Research",
+            tagline: "Build repeatable research workflows while keeping judgment human.",
+            tags: "AI Workflows · Evidence Synthesis · Human Review",
+            detail: "I am building research workflows that use AI to assist information retrieval, extraction, structured comparison and evidence synthesis. The aim is to make research more efficient, traceable and reusable—not to automate the investment decision itself.\n\nWhat matters most is learning faster, identifying the variables that really drive outcomes, validating sources and reaching a defensible view.",
+            connection: "I am interested in how AI can support rigorous research and better decision-making without replacing independent judgment."
+          },
           {
             title: 'U.S. IPO Execution',
             tagline: 'Turning business facts into disclosure, valuation logic, and SEC-facing responses.',
@@ -133,33 +148,35 @@ export default function Component() {
             tagline: 'Reading structure, timing, counterparties, and public-market constraints together.',
             tags: 'M&A · Reverse Merger · Strategic Transactions',
             detail: `I supported FA mandates involving public-company strategic acquisitions, reverse mergers, and related transaction opportunities, with work spanning target screening, structure discussion, materials preparation, diligence support, and multi-party coordination.\n\nThese projects trained me to see transactions as alignment problems: business logic, regulatory constraints, market windows, negotiation dynamics, and different parties’ expectations all have to be brought into one workable path.`,
-            connection: 'I am also currently supporting several M&A-related opportunities. If you are looking at strategic acquisitions, reverse mergers, or other transaction ideas with a workable path, I would be glad to exchange views.'
+            connection: 'I remain open to exchanging views on transaction structures, strategic acquisitions, and other practical capital markets questions.'
           }
         ]
       },
       framework: {
-        title: 'From Value Judgment to Transaction Execution',
-        intro: 'For me, the most valuable work is not stopping at analysis. It is carrying judgment forward until it becomes something that can be reviewed, discussed, and used.',
+        title: "From Understanding to Judgment",
+        intro: "In an age of abundant information, the harder work is knowing what matters, forming a view, explaining it clearly and turning it into action.",
+        kicker: "Judgment Path",
+        pathTitle: "From noise to usable judgment",
         steps: [
           {
-            title: 'Read the Business',
-            short: 'See how the company really works.',
-            body: 'Before value can be discussed, the business has to be understood. I look at how revenue is generated, who the customers are, where costs come from, and whether the growth story is supported by operating reality.'
+            title: "Learn the Industry",
+            short: "Find the structure behind the facts.",
+            body: "Enter an unfamiliar sector by defining the problem, understanding the value chain, and identifying the drivers of demand, competition, margin and growth. Use AI to accelerate learning, then verify the evidence."
           },
           {
-            title: 'Frame the Value',
-            short: 'Test whether the assumptions hold.',
-            body: 'Valuation is not just a number. Through DCF, comparable companies, precedent transactions, scenario analysis, and sensitivity testing, I examine whether the assumptions behind a valuation can be explained, defended, and connected back to the business.'
+            title: "Form a Judgment",
+            short: "Challenge the assumptions.",
+            body: "Connect industry economics, company fundamentals and valuation. Compare sources, test hypotheses, consider contrary evidence and decide independently what the evidence supports."
           },
           {
-            title: 'Shape the Narrative',
-            short: 'Make the logic readable and defensible.',
-            body: 'A good transaction material does not simply contain information. It helps senior readers, investors, counsel, and internal teams understand what matters, where the logic sits, and what questions should come next.'
+            title: "Explain It Simply",
+            short: "Clarity is a test of understanding.",
+            body: "Translate technical concepts and financial logic into plain language, grounded examples and clear explanations. Help others understand the reasoning, rather than merely presenting a conclusion."
           },
           {
-            title: 'Carry It into Execution',
-            short: 'Keep judgment useful through the process.',
-            body: 'Judgment only becomes useful when it survives the process. Comments, versions, sources, timelines, wording, and coordination often determine whether a piece of work can actually be used.'
+            title: "Turn It into Action",
+            short: "Make judgment useful and testable.",
+            body: "Let research guide investment priorities and diligence. Keep sources traceable, make assumptions explicit, and use feedback and outcomes to refine the next decision."
           }
         ]
       },
@@ -169,7 +186,7 @@ export default function Component() {
         labels: {
           challenge: 'Challenge',
           myWork: 'My Work',
-          whatShows: 'What It Shows'
+          whatShows: 'Core Insight'
         },
         items: [
           {
@@ -272,46 +289,61 @@ export default function Component() {
       nav: ['关于我', '经历', '项目', '教育', '生活', '联系'],
       hero: {
         name: '邓京胤',
-        tagline: ['我发现价值、理解价值、讲清价值驱动，', '也推动复杂交易继续向前。'],
-        descriptor: '金融从业者 · 资本市场 · 投资分析',
+        tagline: ['战略投资与并购'],
+        descriptor: '产业研究 · AI 辅助投研体系',
         cta1: '探索工作内容',
         cta2: '联系 Joe'
       },
       about: {
         title: '关于我',
-        intro: '我的工作主要是对行业和公司的研究、估值、披露及执行。对我来说，重要的不只是把一家公司看懂在纸面上，而是弄清楚它真正靠什么运转：业务逻辑在哪里，价值从哪里来，市场会质疑什么，以及这些判断最后该怎样被整理成可以被审阅、被讨论、被使用的材料。',
+        intro: "我从股权投资和研究起步，随后进入美股 IPO 执行。如今，我的工作重心转向战略并购与产业研究：先判断哪些行业值得进入，再寻找具备持久竞争力的企业，并思考并购如何创造长期价值。\n\n我也在建设 AI 辅助投研体系，让分散的信息转化为结构化、可追溯的研究依据。AI 帮助我更快地收集、整合信息，但质疑假设、形成投资判断的责任，始终在我自己。\n\n在信息越来越容易获取的时代，我认为真正重要的能力有四种：快速学习、抓住问题的本质、在整合信息后形成独立判断，以及用通俗的语言和恰当的例子把复杂知识讲明白。能够把一个问题讲懂，也是检验自己是否真正理解它的一种方式。\n\n工作之外，围棋、旅行、音乐、运动和摄影让我保持好奇，也提醒我，许多有意义的进步都是在时间里慢慢累积起来的。",
         subtitle: '实践之道 一贯如此',
+        caption: '研究 · 判断 · 执行',
         cards: [
           {
-            title: '顺着一笔交易的主线往下看',
-            body: '一笔真实的交易里，我会持续盯住那些把全流程串起来的东西：尽调发现、披露逻辑、估值问题、申报节奏、反馈轮次，以及每个交付节点之间的关系。'
+            title: "带着问题快速学习",
+            body: "从问题出发，快速梳理陌生概念，再用证据和例子检验自己的初步理解。"
           },
           {
-            title: '先读行业，再读公司',
-            body: '我习惯先把市场和产业链看清楚，再回到公司本身：它处在什么位置，真正的竞争力是什么，它的增长叙事是不是建立在行业现实之上。'
+            title: "先读行业，再读公司",
+            body: "先厘清市场和产业链，再理解客户需求、竞争格局、增长驱动与企业盈利逻辑。"
           },
           {
-            title: '把数字变成判断',
-            body: '财务报表、可比公司、可比交易和模型输出当然重要，但它们真正的意义，在于帮助回答更关键的问题：这到底是一家什么样的公司，它应该怎样被理解和定价。'
+            title: "把证据变成判断",
+            body: "对比来源、质疑假设，将经营事实、财务分析和估值相互印证，并保留被证伪的空间。"
           },
           {
-            title: '把分析整理成可用的叙事',
-            body: '我习惯把分散的信息整理成可以被阅读、被讨论、也能直接拿去使用的材料——无论是招股书章节、投资人材料、尽调摘要，还是回复口径，都要清楚、连贯、站得住。'
+            title: "把复杂问题讲简单",
+            body: "用大白话、类比和恰当的例子，让陌生知识变得可理解，同时不丢失它的核心逻辑。"
           },
           {
-            title: '让不同角色站在同一页上',
-            body: '很多项目推进缓慢，并不是因为谁不愿意做，而是因为每个人理解的版本都不一样。很多时候，真正重要的是把各方拉回到同一个口径和同一套逻辑上。'
+            title: "让 AI 服务于判断",
+            body: "用 AI 收集、整理、综合信息，保留来源追溯与人工复核，对最终结论负责。"
           },
           {
-            title: '让流程本身也可靠',
-            body: '好的工作不只是结论本身，还包括版本管理、来源追踪、一致性检查、时间节奏，以及这份工作能不能被下一个人顺利接住、继续往下做。'
+            title: "让判断走向行动",
+            body: "把研究变成投资优先级、尽调问题、清晰材料和可以复盘的决策。"
           }
         ]
       },
       experience: {
         title: '不是纸上谈兵。',
-        subtitle: '这些经历不是简历上的分类，而是真实交易、投资判断、行业研究和材料交付中，反复被审阅、追问、修改和使用的工作。',
+        subtitle: '从股权投资和资本市场执行，到战略并购、产业研究及 AI 投研体系建设：这些是我当前的方向，也是一路积累的能力。',
         cards: [
+          {
+            title: "战略投资与并购",
+            tagline: "从推动交易执行，转向判断为什么投、投哪里。",
+            tags: "产业研究 · 标的筛选 · 价值创造",
+            detail: "目前，我的工作围绕战略并购与产业研究展开。从行业筛选与产业链分析出发，进一步判断市场空间、竞争格局、商业质量以及并购的战略契合度。\n\n目标不只是促成一笔交易，而是理解标的为什么适合长期战略，以及并购之后存在哪些价值创造空间。",
+            connection: "欢迎就产业投资、战略并购和企业长期价值进行交流。"
+          },
+          {
+            title: "AI 辅助投研体系建设",
+            tagline: "让研究流程可复用，让独立判断始终由人负责。",
+            tags: "AI 工作流 · 信息整合 · 人工复核",
+            detail: "我正在建设 AI 辅助投研工作流，用于信息检索、提取、结构化比较和证据整合，目标是提高研究的效率、可追溯性和可复用性，而非让 AI 代替投资决策。\n\n真正重要的是更快学习、识别影响结果的关键变量、验证信息来源，并形成经得起质疑的判断。",
+            connection: "期待交流 AI 如何辅助严谨研究和决策，同时保留独立判断。"
+          },
           {
             title: '美股 IPO 执行',
             tagline: '把商业事实，转化为披露、估值逻辑和 SEC 问答。',
@@ -338,33 +370,35 @@ export default function Component() {
             tagline: '把结构、时间、交易对手和市场约束放在一起看。',
             tags: '并购 · 反向并购 · 战略交易',
             detail: `我支持过涉及上市公司战略收购、反向并购及相关交易机会的 FA 项目，工作包括标的筛选、结构讨论、材料准备、尽调支持和多方协调。\n\n这些项目让我更清楚地看到，一笔交易本质上也是一个协调问题：商业逻辑、监管约束、市场窗口、谈判动态和各方预期，都需要被放到同一条可执行的路径里。`,
-            connection: '我目前也在推进若干并购相关项目。如果你正在看战略收购、反向并购，或其他具备可执行路径的交易机会，也欢迎交流。'
+            connection: '也欢迎就交易结构、战略收购及其他具备可执行路径的资本市场问题交流。'
           }
         ]
       },
       framework: {
-        title: '从价值判断，到交易落地。',
-        intro: '对我来说，真正有价值的工作，不是停在分析本身，而是把判断继续往前带，直到它变成可以被审阅、被讨论、也可以被使用的东西。',
+        title: "从理解，到独立判断。",
+        intro: "在信息充裕的时代，更重要的是快速理解、抓住本质、形成自己的判断、讲清逻辑，并把判断转化为行动。",
+        kicker: "判断之路",
+        pathTitle: "从纷繁信息，到可用判断",
         steps: [
           {
-            title: '看懂生意',
-            short: '看清公司真正如何运转。',
-            body: '讨论价值之前，必须先看懂生意。我会关注收入如何产生、客户是谁、成本从哪里来，以及增长故事是否真的建立在运营现实之上。'
+            title: "快速学习",
+            short: "找到事实背后的结构。",
+            body: "进入陌生行业时，先定义问题、看懂产业链，再识别需求、竞争、利润和增长背后的驱动因素。用 AI 加速学习，再回到证据本身验证。"
           },
           {
-            title: '判断价值',
-            short: '检验假设是否站得住。',
-            body: '估值不只是给出一个数字。我会结合 DCF、可比公司、可比交易、情景分析和敏感性测试，判断估值背后的假设是否能够被解释、被质疑，也能重新回到公司的商业现实。'
+            title: "独立判断",
+            short: "质疑假设，抓住本质。",
+            body: "将产业规律、公司基本面与估值联系起来，对比来源、检验假设、关注反面证据，并独立判断现有证据究竟能支持什么结论。"
           },
           {
-            title: '组织叙事',
-            short: '让逻辑可读，也站得住。',
-            body: '好的交易材料不是信息堆砌，而是帮助资深读者、投资人、律师和内部团队更快看清重点、理解逻辑，并知道下一步应该继续追问什么。'
+            title: "通俗传授",
+            short: "讲清楚，才算真理解。",
+            body: "用大白话、贴切的例子和清晰的逻辑解释技术概念与财务问题。让别人理解推理过程，而不只是听到一个结论。"
           },
           {
-            title: '接到执行',
-            short: '让判断在流程中继续有用。',
-            body: '判断只有进入流程，才真正变得有用。comments、版本、来源、时间表、措辞和多方协调，往往决定一份工作最后能不能被继续使用。'
+            title: "行动与复盘",
+            short: "让判断可用、可检验。",
+            body: "把研究转化为投资优先级和尽调方向，保留证据来源与关键假设，并根据反馈和结果不断修正下一次判断。"
           }
         ]
       },
@@ -374,7 +408,7 @@ export default function Component() {
         labels: {
           challenge: '项目难点',
           myWork: '我的工作',
-          whatShows: '这说明什么'
+          whatShows: '核心洞察'
         },
         items: [
           {
@@ -477,6 +511,19 @@ export default function Component() {
 
   const t = content[language];
 
+  // React owns locale and public-facing career metadata, including the document language.
+  useEffect(() => {
+    const chinese = language === 'CN';
+    document.documentElement.lang = chinese ? 'zh-CN' : 'en';
+    document.title = chinese ? '邓京胤 | 战略投资与并购' : 'Joe Deng | Strategic Investment & M&A';
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.setAttribute('content', chinese
+        ? '邓京胤的个人网站：战略并购、产业研究与 AI 辅助投研体系建设，拥有股权投资及美股 IPO 执行经历。'
+        : 'Joe Deng — strategic investment and M&A, industry research, and AI-enabled investment research, with experience in private equity and U.S. IPO execution.');
+    }
+  }, [language]);
+
   // Scroll to section handler
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -538,7 +585,7 @@ export default function Component() {
       <ExperienceSection content={t.experience} />
 
       {/* Framework Section */}
-      <FrameworkSection content={t.framework} />
+      <FrameworkSection content={t.framework} language={language} />
 
       {/* Projects Section */}
       <ProjectsSection content={t.projects} />
@@ -744,7 +791,7 @@ function AboutSection({ content }) {
                 <div className="absolute inset-0 bg-gradient-to-tr from-[#101820]/55 via-[#1a2332]/25 to-white/10" />
                 <div className="absolute inset-0 border border-white/30 rounded-[28px]" />
                 <div className="absolute left-7 bottom-7 right-7">
-                  <div className="text-[11px] uppercase tracking-[0.32em] text-white/70 mb-3">Research · Valuation · Execution</div>
+                  <div className="text-[11px] uppercase tracking-[0.32em] text-white/70 mb-3">{content.caption}</div>
                   <div className="max-w-sm text-white text-base md:text-lg leading-relaxed font-light">
                     {content.subtitle}
                   </div>
@@ -908,7 +955,7 @@ function ExperienceSection({ content }) {
 }
 
 // Framework Section Component
-function FrameworkSection({ content }) {
+function FrameworkSection({ content, language }) {
   const introRef = useRef(null);
   const pathRef = useRef(null);
   const introInView = useInView(introRef, { once: false, margin: '-18%' });
@@ -955,7 +1002,7 @@ function FrameworkSection({ content }) {
             transition={{ duration: 0.85 }}
             className="max-w-4xl"
           >
-            <div className="text-[11px] uppercase tracking-[0.34em] text-[#D8B878]/78 mb-8">Judgment Path</div>
+            <div className="text-[11px] uppercase tracking-[0.34em] text-[#D8B878]/78 mb-8">{content.kicker}</div>
             <h2 className="text-5xl md:text-7xl lg:text-8xl leading-[0.98] tracking-tight mb-10 max-w-5xl">
               {content.title}
             </h2>
@@ -994,8 +1041,18 @@ function FrameworkSection({ content }) {
             transition={{ duration: 0.75 }}
             className="mb-8 md:mb-10"
           >
-            <div className="text-sm md:text-base uppercase tracking-[0.42em] text-[#D8B878]/82">
-              From noise to usable judgment
+            <div
+              className="text-sm md:text-base uppercase tracking-[0.42em] text-[#D8B878]/82"
+              style={language === 'CN' ? {
+                fontSize: 'clamp(1.45rem, 2.35vw, 2.05rem)',
+                fontWeight: 650,
+                lineHeight: 1.22,
+                letterSpacing: '0.04em',
+                color: 'rgba(255, 255, 255, 0.96)',
+                textTransform: 'none'
+              } : undefined}
+            >
+              {content.pathTitle}
             </div>
           </motion.div>
 
